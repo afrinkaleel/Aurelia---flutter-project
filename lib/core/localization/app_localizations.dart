@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+
+class AppLocalizations {
+  final Locale locale;
+
+  AppLocalizations(this.locale);
+
+  static AppLocalizations of(BuildContext context) {
+    return AppLocalizations(Localizations.localeOf(context));
+  }
+
+  static const Map<String, Map<String, String>> _localizedValues = {
+    'en': {
+      'home': 'Home',
+      'search': 'Search',
+      'cart': 'Cart',
+      'profile': 'Profile',
+      'my_orders': 'My Orders',
+      'wishlist': 'Wishlist',
+      'settings': 'Settings',
+      'help': 'Help & Support',
+      'logout': 'LOGOUT',
+      'hello': 'Hello',
+      'welcome_back': 'Welcome back',
+      'featured_products': 'Featured Products',
+      'view_all': 'View All',
+      'add_to_cart': 'Add to Cart',
+      'checkout': 'Checkout',
+      'place_order': 'Place Order',
+      'total': 'Total',
+      'subtotal': 'Subtotal',
+      'shipping': 'Shipping',
+      'free': 'Free',
+      'language': 'Language',
+      'currency': 'Currency',
+      'dark_mode': 'Dark Mode',
+    },
+    'es': {
+      'home': 'Inicio',
+      'search': 'Buscar',
+      'cart': 'Carrito',
+      'profile': 'Perfil',
+      'my_orders': 'Mis Pedidos',
+      'wishlist': 'Lista de Deseos',
+      'settings': 'Ajustes',
+      'help': 'Ayuda y Soporte',
+      'logout': 'CERRAR SESIÓN',
+      'hello': 'Hola',
+      'welcome_back': 'Bienvenido de nuevo',
+      'featured_products': 'Productos Destacados',
+      'view_all': 'Ver Todo',
+      'add_to_cart': 'Añadir al Carrito',
+      'checkout': 'Pagar',
+      'place_order': 'Realizar Pedido',
+      'total': 'Total',
+      'subtotal': 'Subtotal',
+      'shipping': 'Envío',
+      'free': 'Gratis',
+      'language': 'Idioma',
+      'currency': 'Moneda',
+      'dark_mode': 'Modo Oscuro',
+    },
+    'fr': {
+      'home': 'Accueil',
+      'search': 'Recherche',
+      'cart': 'Panier',
+      'profile': 'Profil',
+      'my_orders': 'Mes Commandes',
+      'wishlist': 'Liste de Souhaits',
+      'settings': 'Paramètres',
+      'help': 'Aide et Support',
+      'logout': 'DÉCONNEXION',
+      'hello': 'Bonjour',
+      'welcome_back': 'Bon retour',
+      'featured_products': 'Produits Vedettes',
+      'view_all': 'Voir Tout',
+      'add_to_cart': 'Ajouter au Panier',
+      'checkout': 'Paiement',
+      'place_order': 'Passer la Commande',
+      'total': 'Total',
+      'subtotal': 'Sous-total',
+      'shipping': 'Livraison',
+      'free': 'Gratuit',
+      'language': 'Langue',
+      'currency': 'Devise',
+      'dark_mode': 'Mode Sombre',
+    },
+    'de': {
+      'home': 'Startseite',
+      'search': 'Suche',
+      'cart': 'Warenkorb',
+      'profile': 'Profil',
+      'my_orders': 'Meine Bestellungen',
+      'wishlist': 'Wunschliste',
+      'settings': 'Einstellungen',
+      'help': 'Hilfe & Support',
+      'logout': 'ABMELDEN',
+      'hello': 'Hallo',
+      'welcome_back': 'Willkommen zurück',
+      'featured_products': 'Beliebte Produkte',
+      'view_all': 'Alle anzeigen',
+      'add_to_cart': 'In den Warenkorb',
+      'checkout': 'Kasse',
+      'place_order': 'Bestellung aufgeben',
+      'total': 'Gesamt',
+      'subtotal': 'Zwischensumme',
+      'shipping': 'Versand',
+      'free': 'Kostenlos',
+      'language': 'Sprache',
+      'currency': 'Währung',
+      'dark_mode': 'Dunkelmodus',
+    },
+  };
+
+  String translate(String key) {
+    return _localizedValues[locale.languageCode]?[key] ?? _localizedValues['en']![key] ?? key;
+  }
+}

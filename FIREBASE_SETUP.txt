@@ -1,0 +1,126 @@
+# Aurelia Fashion Store - Firebase Setup Instructions
+
+## 1. Project Information
+- App name: Aurelia
+- Firebase Project ID: aurelia-app-e2218
+- Package name: com.example.aurelia
+- Flutter version: ^3.11.1
+
+## 2. Prerequisites
+- Flutter SDK (^3.11.1)
+- Dart SDK
+- Android Studio / VS Code
+- A Firebase project configured with the Application ID `com.example.aurelia`
+
+## 3. Dependencies
+The following core packages are defined in `pubspec.yaml`:
+- cupertino_icons: ^1.0.8
+- google_fonts: ^8.1.0
+- image_picker: ^1.2.1
+- intl: ^0.20.2
+- provider: ^6.1.5+1
+- firebase_core: ^3.15.2
+- firebase_auth: ^5.5.1
+- cloud_firestore: ^5.6.5
+- google_sign_in: ^6.2.1
+
+## 4. Project Setup Steps
+1. Clone/extract the project directory.
+2. Run `flutter pub get` to fetch all dependencies.
+3. Firebase files already included and configured:
+   - `android/app/google-services.json` (Android credentials)
+   - `lib/firebase_options.dart` (Cross-platform Dart configuration)
+   - `android/build.gradle` (Google services classpath)
+   - `android/app/build.gradle.kts` (Google services plugin applied)
+4. Run `flutter run` to launch the application.
+
+## 5. Firebase Services Configured
+- **Firebase Authentication**: Implemented in `lib/services/auth_service.dart`. Handles secure Email/Password registration, login, logout, and Google Sign-In. State persistence is handled globally via `FirebaseAuth.instance.currentUser` streams.
+- **Cloud Firestore**: Implemented in `lib/services/firestore_service.dart`. Acts as the real-time NoSQL database for loading product catalogs, synchronizing user carts, storing profile data, and recording transactional order history.
+
+## 6. Firestore Database Structure
+Based on the Dart models in `lib/models/`, the database requires the following schema:
+
+- **users/{uid}** (Collection)
+  - uid (String)
+  - email (String)
+  - displayName (String)
+  - phone (String)
+  - address (String)
+  - city (String)
+  - photoUrl (String)
+  - createdAt (Timestamp)
+  - **cart/{docId}** (Sub-collection)
+    - productId (String)
+    - name (String)
+    - brand (String)
+    - price (Number)
+    - image (String)
+    - size (String)
+    - color (String)
+    - quantity (Number)
+    - addedAt (Timestamp)
+
+- **products/{id}** (Collection)
+  - id (String)
+  - name (String)
+  - brand (String)
+  - price (Number)
+  - imagePath (String)
+  - description (String)
+  - rating (Number)
+  - reviewCount (Number)
+  - sizes (Array of Strings)
+  - colors (Array of Integers)
+  - category (String)
+
+- **orders/{orderId}** (Collection)
+  - orderId (String)
+  - userId (String)
+  - items (Array of Maps)
+  - totalAmount (Number)
+  - deliveryName (String)
+  - deliveryAddress (String)
+  - deliveryPhone (String)
+  - paymentMethod (String)
+  - status (String)
+  - createdAt (Timestamp)
+
+## 7. Firebase Security Rules
+To ensure the app functions properly while maintaining basic security, the following minimum Firestore rules are required:
+```text
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anyone can read products
+    match /products/{document=**} {
+      allow read: if true;
+      allow write: if false; 
+    }
+    
+    // Only authenticated users can access their own profile, cart, and orders
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    match /orders/{orderId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}
+```
+
+## 8. Build APK Instructions
+To build the production release APK (skipping problematic x86_64 network downloads), run this exact command in the terminal:
+`flutter build apk --release --target-platform android-arm,android-arm64`
+
+## 9. Test Account
+- Email: julianne.vane@boutique.com
+- Password: Test@1234
+
+## 10. Troubleshooting
+- **Order History Not Loading (failed-precondition)**: Firestore requires a Composite Index when querying `.where('userId')` alongside `.orderBy('createdAt')`. Copy the direct URL provided in your debug console to instantly generate this index in Firebase.
+- **Gradle Release Build Timeout**: If Gradle hangs while downloading `x86_64` binaries, switch your network to a cellular hotspot and ensure you use the `--target-platform android-arm,android-arm64` build flags.
+- **Empty Categories or Products**: Ensure the `_migrateProducts()` function in `main.dart` is uncommented and executed at least once to seed the initial Cloudinary-hosted product data into Firestore.
